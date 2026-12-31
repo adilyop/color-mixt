@@ -54,6 +54,11 @@ export default function SettingsScreen() {
           {fr.settings.title}
         </Text>
         <SettingRow
+          label={fr.settings.sound}
+          value={settings.sound}
+          onChange={(value) => change('sound', value)}
+        />
+        <SettingRow
           label={fr.settings.vibration}
           value={settings.vibration}
           onChange={(value) => change('vibration', value)}

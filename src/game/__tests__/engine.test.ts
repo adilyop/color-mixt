@@ -2,6 +2,7 @@ import { CONFIG, DROP_COLORS, fallDurationMs, spawnIntervalMs } from '../config'
 import {
   advance,
   createGame,
+  hasNewGoodDrop,
   hasNewMistake,
   multiplierFor,
   tapContainer,
@@ -164,6 +165,16 @@ describe('mistakes', () => {
     expect(hasNewMistake(state, tapContainer(state, 0))).toBe(false);
     const beforeRelief = withDrop(sortCorrectly(withFills([1, 0, 0]), 9), 0);
     expect(hasNewMistake(beforeRelief, tapContainer(beforeRelief, 0))).toBe(false);
+  });
+});
+
+describe('good drops', () => {
+  it('reports a right color, tapped or fallen, but not a mistake', () => {
+    const state = withDrop(createGame(1), 0);
+    expect(hasNewGoodDrop(state, tapContainer(state, 0))).toBe(true);
+    expect(hasNewGoodDrop(state, advance(state, 4000))).toBe(true);
+    expect(hasNewGoodDrop(state, tapContainer(state, 1))).toBe(false);
+    expect(hasNewGoodDrop(state, advance(state, 100))).toBe(false);
   });
 });
 

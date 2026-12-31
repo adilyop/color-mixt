@@ -20,17 +20,19 @@ beforeEach(() => {
   });
 });
 
-it('enables vibration and symbols by default', () => {
+it('enables vibration, symbols and sound by default', () => {
   expect(readSettings()).toEqual(DEFAULT_SETTINGS);
-  expect(DEFAULT_SETTINGS).toEqual({ vibration: true, symbols: true });
+  expect(DEFAULT_SETTINGS).toEqual({ vibration: true, symbols: true, sound: true });
 });
 
 it('keeps each choice', () => {
   expect(saveSetting('symbols', false)).toBe(true);
-  expect(readSettings()).toEqual({ vibration: true, symbols: false });
+  expect(readSettings()).toEqual({ vibration: true, symbols: false, sound: true });
   saveSetting('symbols', true);
   saveSetting('vibration', false);
-  expect(readSettings()).toEqual({ vibration: false, symbols: true });
+  expect(readSettings()).toEqual({ vibration: false, symbols: true, sound: true });
+  saveSetting('sound', false);
+  expect(readSettings()).toEqual({ vibration: false, symbols: true, sound: false });
 });
 
 it('reports storage failures', () => {
