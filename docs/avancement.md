@@ -7,10 +7,10 @@
 - T3 : 4e et 5e récipients et symboles, testés et validés par Adil, PR #11.
 - T4 : pause, fin de partie et record, testés et validés par Adil, PR #12.
 - T5 : réglages et vibrations, testés et validés par Adil, PR #13.
+- T6 : tutoriel, testé et validé par Adil, PR #14.
 
 ## En cours
-- T6 : tutoriel (dell2-dev), issue #7.
-- Ensuite, déjà demandée par Adil : T7, style et fluidité, issue #8.
+- T7 : style et fluidité (dell2-dev), issue #8, avec correction du texte du tutoriel quand les symboles sont coupés.
 
 ## Bloqué
 - Rien.

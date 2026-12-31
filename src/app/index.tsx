@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,11 +8,17 @@ import { PrimaryButton } from '@/components/primary-button';
 import { Colors } from '@/constants/theme';
 import { fr } from '@/i18n/fr';
 import { readBestScore } from '@/storage/best-score';
+import { isTutorialDone } from '@/storage/tutorial';
 
 export default function HomeScreen() {
   const [bestScore, setBestScore] = useState(readBestScore);
+  const [tutorialDone] = useState(isTutorialDone);
   // Read again when coming back from a game.
   useFocusEffect(useCallback(() => setBestScore(readBestScore()), []));
+
+  if (!tutorialDone) {
+    return <Redirect href="/tutorial" />;
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>

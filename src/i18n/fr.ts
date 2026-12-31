@@ -19,6 +19,18 @@ export const fr = {
     readError: 'Réglages illisibles, valeurs par défaut affichées.',
     saveError: 'Enregistrement impossible.',
   },
+  tutorial: {
+    skip: 'Passer',
+    steps: [
+      'Touche le récipient rouge pour y envoyer la goutte.',
+      'Même couleur, même symbole : touche le récipient jaune.',
+      'Ne touche à rien : la goutte tombe dans le récipient du dessous.',
+    ],
+    wrongTap: 'Pas celui-là : choisis la même couleur que la goutte.',
+    doneTitle: 'Bien joué !',
+    doneMessage: 'Une mauvaise couleur remplit le récipient. À 5 crans, il déborde !',
+    finish: 'Continuer',
+  },
   game: {
     score: 'Score',
     combo: 'Combo',
