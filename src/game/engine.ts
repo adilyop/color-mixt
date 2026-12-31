@@ -86,6 +86,13 @@ export function advance(state: GameState, elapsedMs: number): GameState {
   return current;
 }
 
+/** True if a drop went into a container of another color between the two states. */
+export function hasNewMistake(previous: GameState, next: GameState): boolean {
+  return next.containers.some(
+    (container, index) => container.fill > (previous.containers[index]?.fill ?? 0),
+  );
+}
+
 /** Sends the lowest drop into the container at `column`. */
 export function tapContainer(state: GameState, column: number): GameState {
   if (state.status !== 'playing' || !state.containers[column]) {

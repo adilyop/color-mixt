@@ -13,8 +13,19 @@ import { multiplierFor } from '@/game/engine';
 import { useGame } from '@/hooks/use-game';
 
 export default function GameScreen() {
-  const { state, gameId, paused, bestScore, clock, tap, pause, resume, restart, abandon } =
-    useGame();
+  const {
+    state,
+    settings,
+    gameId,
+    paused,
+    bestScore,
+    clock,
+    tap,
+    pause,
+    resume,
+    restart,
+    abandon,
+  } = useGame();
   const [fieldHeight, setFieldHeight] = useState(0);
   const playing = state.status === 'playing';
 
@@ -54,12 +65,18 @@ export default function GameScreen() {
               columns={state.containers.length}
               fieldHeight={fieldHeight}
               clock={clock}
+              showSymbol={settings.symbols}
             />
           ))}
       </View>
       <View style={styles.containers}>
         {state.containers.map((container, column) => (
-          <ColorContainer key={container.color} container={container} onPress={() => tap(column)} />
+          <ColorContainer
+            key={container.color}
+            container={container}
+            showSymbol={settings.symbols}
+            onPress={() => tap(column)}
+          />
         ))}
       </View>
       {paused && playing && <PauseMenu onResume={resume} onRestart={restart} onQuit={quit} />}

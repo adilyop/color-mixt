@@ -1,5 +1,12 @@
 import { CONFIG, DROP_COLORS, fallDurationMs, spawnIntervalMs } from '../config';
-import { advance, createGame, multiplierFor, tapContainer, type GameState } from '../engine';
+import {
+  advance,
+  createGame,
+  hasNewMistake,
+  multiplierFor,
+  tapContainer,
+  type GameState,
+} from '../engine';
 
 /** Puts a single drop of the given container's color in play. */
 function withDrop(state: GameState, colorColumn: number, column = colorColumn): GameState {
@@ -135,6 +142,18 @@ describe('score and combo', () => {
     expect(fills(sortCorrectly(withFills([1, 3, 3]), 10))).toEqual([1, 2, 3]);
     expect(fills(sortCorrectly(withFills([1, 3, 3]), 20))).toEqual([1, 2, 2]);
     expect(fills(sortCorrectly(withFills([0, 0, 0]), 10))).toEqual([0, 0, 0]);
+  });
+});
+
+describe('mistakes', () => {
+  it('reports a wrong color, tapped or fallen, but not a good one or a relief', () => {
+    const state = withDrop(withFills([1, 0, 0]), 0);
+    expect(hasNewMistake(state, tapContainer(state, 1))).toBe(true);
+    const falling = withDrop(state, 0, 2);
+    expect(hasNewMistake(falling, advance(falling, 4000))).toBe(true);
+    expect(hasNewMistake(state, tapContainer(state, 0))).toBe(false);
+    const beforeRelief = withDrop(sortCorrectly(withFills([1, 0, 0]), 9), 0);
+    expect(hasNewMistake(beforeRelief, tapContainer(beforeRelief, 0))).toBe(false);
   });
 });
 

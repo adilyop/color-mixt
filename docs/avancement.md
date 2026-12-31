@@ -6,9 +6,11 @@
 - T2 : partie jouable à 3 récipients, testée et validée par Adil, PR #10.
 - T3 : 4e et 5e récipients et symboles, testés et validés par Adil, PR #11.
 - T4 : pause, fin de partie et record, testés et validés par Adil, PR #12.
+- T5 : réglages et vibrations, testés et validés par Adil, PR #13.
 
 ## En cours
-- T5 : réglages et vibrations (dell2-dev), issue #6.
+- T6 : tutoriel (dell2-dev), issue #7.
+- Ensuite, déjà demandée par Adil : T7, style et fluidité, issue #8.
 
 ## Bloqué
 - Rien.

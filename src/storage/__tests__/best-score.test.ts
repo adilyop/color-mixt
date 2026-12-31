@@ -1,10 +1,10 @@
 import Storage from 'expo-sqlite/kv-store';
 
-import { readBestScore, recordScore } from '../best-score';
+import { readBestScore, recordScore, resetBestScore } from '../best-score';
 
 jest.mock('expo-sqlite/kv-store', () => ({
   __esModule: true,
-  default: { getItemSync: jest.fn(), setItemSync: jest.fn() },
+  default: { getItemSync: jest.fn(), setItemSync: jest.fn(), removeItemSync: jest.fn() },
 }));
 
 const storage = jest.mocked(Storage);
@@ -18,6 +18,7 @@ beforeEach(() => {
   storage.setItemSync.mockReset().mockImplementation((key, value) => {
     values.set(key, String(value));
   });
+  storage.removeItemSync.mockReset().mockImplementation((key) => values.delete(key));
 });
 
 it('is 0 before any game', () => {
@@ -45,4 +46,15 @@ it('does not overwrite the record when it cannot be read', () => {
 it('reports a failed save', () => {
   storage.setItemSync.mockImplementation(fail);
   expect(recordScore(50)).toBeNull();
+});
+
+it('erases the record', () => {
+  recordScore(120);
+  expect(resetBestScore()).toBe(true);
+  expect(readBestScore()).toBe(0);
+});
+
+it('reports a failed reset', () => {
+  storage.removeItemSync.mockImplementation(fail);
+  expect(resetBestScore()).toBe(false);
 });
