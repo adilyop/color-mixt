@@ -6,12 +6,17 @@ import { CONFIG } from '@/game/config';
 import type { Container } from '@/game/engine';
 import { fr } from '@/i18n/fr';
 
+const BORDER = 3;
+const INSET = 3;
+const RADIUS = 28;
+
 type ColorContainerProps = {
   container: Container;
   showSymbol: boolean;
   onPress: () => void;
 };
 
+/** A glass tube that fills with liquid, one notch per mistake. */
 export function ColorContainer({ container, showSymbol, onPress }: ColorContainerProps) {
   const color = DropPalette[container.color];
 
@@ -26,17 +31,20 @@ export function ColorContainer({ container, showSymbol, onPress }: ColorContaine
       // Reacting on touch down keeps the game responsive.
       onPressIn={onPress}
       style={({ pressed }) => [styles.tube, { borderColor: color }, pressed && styles.pressed]}>
-      {Array.from({ length: CONFIG.overflowFill }, (_, notch) => (
-        <View
-          key={notch}
-          style={[styles.notch, notch < container.fill && { backgroundColor: color }]}
-        />
-      ))}
-      {showSymbol && (
-        <View style={styles.symbol}>
-          <ColorSymbol color={container.color} size={28} fill={color} />
-        </View>
-      )}
+      <View style={styles.symbol}>
+        {showSymbol && <ColorSymbol color={container.color} size={28} fill={color} />}
+      </View>
+      {/* Clipped to the curve of the tube, so that the liquid follows it. */}
+      <View style={styles.liquid}>
+        {Array.from({ length: CONFIG.overflowFill }, (_, notch) => (
+          <View
+            key={notch}
+            style={[styles.notch, notch < container.fill && { backgroundColor: color }]}
+          />
+        ))}
+      </View>
+      <View style={styles.reflection} />
+      <View style={[styles.rim, { backgroundColor: color }]} />
     </Pressable>
   );
 }
@@ -44,24 +52,48 @@ export function ColorContainer({ container, showSymbol, onPress }: ColorContaine
 const styles = StyleSheet.create({
   tube: {
     flex: 1,
-    // Notches fill from the bottom up.
-    flexDirection: 'column-reverse',
-    gap: 4,
-    padding: 6,
-    borderWidth: 3,
+    padding: INSET,
+    borderWidth: BORDER,
     borderTopWidth: 0,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    borderBottomLeftRadius: RADIUS,
+    borderBottomRightRadius: RADIUS,
+    backgroundColor: Colors.glass,
   },
   pressed: {
     backgroundColor: Colors.surface,
   },
   symbol: {
+    height: 40,
     alignItems: 'center',
-    paddingBottom: 4,
+    justifyContent: 'center',
+  },
+  liquid: {
+    // Notches fill from the bottom up.
+    flexDirection: 'column-reverse',
+    gap: 2,
+    overflow: 'hidden',
+    borderBottomLeftRadius: RADIUS - BORDER - INSET,
+    borderBottomRightRadius: RADIUS - BORDER - INSET,
   },
   notch: {
-    height: 22,
-    borderRadius: 6,
+    height: 24,
+    backgroundColor: Colors.glass,
+  },
+  reflection: {
+    position: 'absolute',
+    top: 12,
+    bottom: 22,
+    left: 7,
+    width: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.reflection,
+  },
+  rim: {
+    position: 'absolute',
+    top: 0,
+    left: -BORDER - 2,
+    right: -BORDER - 2,
+    height: 5,
+    borderRadius: 3,
   },
 });

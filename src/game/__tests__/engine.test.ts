@@ -123,6 +123,16 @@ describe('drops', () => {
   });
 });
 
+describe('landings', () => {
+  it('records where each drop arrived, keeping the last 4', () => {
+    const tapped = tapContainer(withDrop(createGame(1), 0), 2);
+    expect(tapped.landings).toEqual([{ id: 1, column: 2, color: 'red' }]);
+    expect(sortCorrectly(createGame(1), 6).landings.map((landing) => landing.id)).toEqual([
+      3, 4, 5, 6,
+    ]);
+  });
+});
+
 describe('score and combo', () => {
   it('applies the multiplier from the drop after each threshold', () => {
     expect([4, 5, 9, 10, 19, 20].map(multiplierFor)).toEqual([1, 2, 2, 3, 3, 4]);

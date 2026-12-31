@@ -8,6 +8,7 @@ import { ColorContainer } from '@/components/color-container';
 import { FallingDrop } from '@/components/falling-drop';
 import { Overlay } from '@/components/overlay';
 import { PrimaryButton } from '@/components/primary-button';
+import { Splash } from '@/components/splash';
 import { Colors } from '@/constants/theme';
 import { createGame } from '@/game/engine';
 import { TUTORIAL_STEPS } from '@/game/tutorial';
@@ -74,12 +75,21 @@ export default function TutorialScreen() {
       <View style={styles.header}>
         <PrimaryButton label={fr.tutorial.skip} variant="secondary" onPress={leave} />
         <Text accessibilityLiveRegion="polite" style={styles.instruction}>
-          {step && (wrongTap ? fr.tutorial.wrongTap : fr.tutorial.steps[stepIndex])}
+          {step && (wrongTap ? fr.tutorial.wrongTap : fr.tutorial.steps(settings.symbols)[stepIndex])}
         </Text>
       </View>
       <View
         style={styles.field}
         onLayout={(event) => setFieldHeight(event.nativeEvent.layout.height)}>
+        {/* Each finished step splashes into the container of its color. */}
+        {TUTORIAL_STEPS.slice(0, stepIndex).map((done, index) => (
+          <Splash
+            key={index}
+            column={containers.findIndex((container) => container.color === done.color)}
+            columns={containers.length}
+            color={done.color}
+          />
+        ))}
         {step && fieldHeight > 0 && (
           <FallingDrop
             key={stepIndex}
