@@ -1,29 +1,53 @@
-import Svg, { Circle, Polygon, Rect } from 'react-native-svg';
+import Svg, { Circle, G, Polygon, Rect } from 'react-native-svg';
 
 import type { DropColor } from '@/game/config';
 
-type ColorSymbolProps = {
+/** Side of the square the shapes are drawn in, outline margin included. */
+const VIEW_SIZE = 28;
+const MARGIN = 2;
+
+type SymbolShapeProps = {
   color: DropColor;
-  size: number;
   fill: string;
   outline?: string;
 };
 
+type ColorSymbolProps = SymbolShapeProps & {
+  size: number;
+};
+
 /** Shape that identifies a color without relying on color vision. */
-export function ColorSymbol({ color, size, fill, outline }: ColorSymbolProps) {
+export function ColorSymbol({ size, ...shape }: ColorSymbolProps) {
+  return (
+    <Svg width={size} height={size} viewBox={`${-MARGIN} ${-MARGIN} ${VIEW_SIZE} ${VIEW_SIZE}`}>
+      <SymbolShape {...shape} />
+    </Svg>
+  );
+}
+
+/** The same symbol, to place inside an existing drawing. */
+export function PlacedSymbol({
+  x,
+  y,
+  size,
+  ...shape
+}: ColorSymbolProps & { x: number; y: number }) {
+  const scale = size / VIEW_SIZE;
+  return (
+    <G transform={`translate(${x + MARGIN * scale} ${y + MARGIN * scale}) scale(${scale})`}>
+      <SymbolShape {...shape} />
+    </G>
+  );
+}
+
+function SymbolShape({ color, fill, outline }: SymbolShapeProps) {
   const paint = {
     fill,
     stroke: outline,
     strokeWidth: outline ? 2.5 : 0,
     strokeLinejoin: 'round' as const,
   };
-
-  return (
-    // The margin around the shapes leaves room for the outline.
-    <Svg width={size} height={size} viewBox="-2 -2 28 28">
-      <Shape color={color} paint={paint} />
-    </Svg>
-  );
+  return <Shape color={color} paint={paint} />;
 }
 
 type ShapeProps = {

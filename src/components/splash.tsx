@@ -1,27 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-  type SharedValue,
-} from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { DropPalette } from '@/constants/theme';
 import type { DropColor } from '@/game/config';
 
 const DURATION_MS = 420;
-const GRAVITY = 36;
+const WIDTH = 90;
+const HEIGHT = 64;
+const FALL = 18;
 const PARTICLE_SIZE = 9;
 
-/** Initial speed of each particle, as the distance it would cover without gravity. */
+/** Where each particle is at the widest of the burst, from the bottom center. */
 const PARTICLES = [
   { x: -38, y: -22 },
-  { x: -24, y: -46 },
-  { x: -8, y: -58 },
-  { x: 10, y: -52 },
-  { x: 26, y: -42 },
+  { x: -24, y: -44 },
+  { x: -8, y: -55 },
+  { x: 10, y: -50 },
+  { x: 26, y: -40 },
   { x: 40, y: -20 },
 ];
 
@@ -31,13 +27,32 @@ type SplashProps = {
   color: DropColor;
 };
 
-/** Plays once when mounted, at the bottom of the play field, then stays invisible. */
+/**
+ * Plays once when mounted, at the bottom of the play field, then removes its views.
+ * The particles are animated as one group: animating each of them costs too many
+ * frames on entry-level phones.
+ */
 export function Splash({ column, columns, color }: SplashProps) {
+  const [done, setDone] = useState(false);
   const progress = useSharedValue(0);
 
   useEffect(() => {
     progress.set(withTiming(1, { duration: DURATION_MS, easing: Easing.linear }));
+    const timer = setTimeout(() => setDone(true), DURATION_MS);
+    return () => clearTimeout(timer);
   }, [progress]);
+
+  const burstStyle = useAnimatedStyle(() => {
+    const t = progress.get();
+    return {
+      opacity: 1 - t * t,
+      transform: [{ translateY: FALL * t * t }, { scale: 0.25 + 0.75 * t * (2 - t) }],
+    };
+  });
+
+  if (done) {
+    return null;
+  }
 
   return (
     <View
@@ -46,49 +61,38 @@ export function Splash({ column, columns, color }: SplashProps) {
         styles.column,
         { width: `${100 / columns}%`, left: `${(column * 100) / columns}%` },
       ]}>
-      <View>
+      <Animated.View renderToHardwareTextureAndroid style={[styles.burst, burstStyle]}>
         {PARTICLES.map((particle) => (
-          <Particle
+          <View
             key={particle.x}
-            x={particle.x}
-            y={particle.y}
-            color={DropPalette[color]}
-            progress={progress}
+            style={[
+              styles.particle,
+              {
+                left: (WIDTH - PARTICLE_SIZE) / 2 + particle.x,
+                top: HEIGHT - PARTICLE_SIZE + particle.y,
+                backgroundColor: DropPalette[color],
+              },
+            ]}
           />
         ))}
-      </View>
+      </Animated.View>
     </View>
   );
-}
-
-type ParticleProps = {
-  x: number;
-  y: number;
-  color: string;
-  progress: SharedValue<number>;
-};
-
-function Particle({ x, y, color, progress }: ParticleProps) {
-  const style = useAnimatedStyle(() => {
-    const t = progress.get();
-    return {
-      opacity: 1 - t * t,
-      transform: [{ translateX: x * t }, { translateY: y * t + GRAVITY * t * t }],
-    };
-  });
-
-  return <Animated.View style={[styles.particle, { backgroundColor: color }, style]} />;
 }
 
 const styles = StyleSheet.create({
   column: {
     position: 'absolute',
-    bottom: PARTICLE_SIZE,
+    bottom: 0,
     alignItems: 'center',
+  },
+  burst: {
+    width: WIDTH,
+    height: HEIGHT,
+    transformOrigin: 'bottom',
   },
   particle: {
     position: 'absolute',
-    left: -PARTICLE_SIZE / 2,
     width: PARTICLE_SIZE,
     height: PARTICLE_SIZE,
     borderRadius: PARTICLE_SIZE / 2,

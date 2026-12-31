@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import Svg, { Ellipse, Path } from 'react-native-svg';
 
-import { ColorSymbol } from '@/components/color-symbol';
+import { PlacedSymbol } from '@/components/color-symbol';
 import { Colors, DropPalette } from '@/constants/theme';
 import type { Drop } from '@/game/engine';
 
@@ -31,18 +31,22 @@ export function FallingDrop({ drop, columns, fieldHeight, clock, showSymbol }: F
         { width: `${100 / columns}%`, left: `${(drop.column * 100) / columns}%` },
         fallStyle,
       ]}>
-      {/* Cached as a texture: only its position changes while it falls. */}
-      <View renderToHardwareTextureAndroid style={styles.drop}>
-        <Svg width={DROP_WIDTH} height={DROP_HEIGHT} viewBox="0 0 48 60">
-          <Path d={DROP_PATH} fill={DropPalette[drop.color]} />
-          <Ellipse cx={11} cy={34} rx={3} ry={7} rotation={20} origin="11, 34" fill="#FFFFFF" opacity={0.5} />
-        </Svg>
+      {/* A single drawing per drop: react-native-svg keeps it as a bitmap while it moves. */}
+      <Svg width={DROP_WIDTH} height={DROP_HEIGHT} viewBox="0 0 48 60">
+        <Path d={DROP_PATH} fill={DropPalette[drop.color]} />
+        <Ellipse cx={11} cy={34} rx={3} ry={7} rotation={20} origin="11, 34" fill="#FFFFFF" opacity={0.5} />
         {showSymbol && (
-          <View style={styles.symbol}>
-            <ColorSymbol color={drop.color} size={26} fill={Colors.text} outline={Colors.background} />
-          </View>
+          // Centered on the round part of the drop.
+          <PlacedSymbol
+            x={11}
+            y={25}
+            size={26}
+            color={drop.color}
+            fill={Colors.text}
+            outline={Colors.background}
+          />
         )}
-      </View>
+      </Svg>
     </Animated.View>
   );
 }
@@ -52,15 +56,5 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     alignItems: 'center',
-  },
-  drop: {
-    width: DROP_WIDTH,
-    height: DROP_HEIGHT,
-  },
-  // Centered on the round part of the drop.
-  symbol: {
-    position: 'absolute',
-    top: 25,
-    left: 11,
   },
 });

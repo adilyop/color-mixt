@@ -34,12 +34,16 @@ export function ColorContainer({ container, showSymbol, onPress }: ColorContaine
       <View style={styles.symbol}>
         {showSymbol && <ColorSymbol color={container.color} size={28} fill={color} />}
       </View>
-      {/* Clipped to the curve of the tube, so that the liquid follows it. */}
       <View style={styles.liquid}>
         {Array.from({ length: CONFIG.overflowFill }, (_, notch) => (
           <View
             key={notch}
-            style={[styles.notch, notch < container.fill && { backgroundColor: color }]}
+            style={[
+              styles.notch,
+              // Rounded like the tube: cheaper to draw than clipping the liquid.
+              notch === 0 && styles.bottomNotch,
+              notch < container.fill && { backgroundColor: color },
+            ]}
           />
         ))}
       </View>
@@ -71,13 +75,14 @@ const styles = StyleSheet.create({
     // Notches fill from the bottom up.
     flexDirection: 'column-reverse',
     gap: 2,
-    overflow: 'hidden',
-    borderBottomLeftRadius: RADIUS - BORDER - INSET,
-    borderBottomRightRadius: RADIUS - BORDER - INSET,
   },
   notch: {
     height: 24,
-    backgroundColor: Colors.glass,
+    backgroundColor: Colors.emptyNotch,
+  },
+  bottomNotch: {
+    borderBottomLeftRadius: RADIUS - BORDER - INSET,
+    borderBottomRightRadius: RADIUS - BORDER - INSET,
   },
   reflection: {
     position: 'absolute',
