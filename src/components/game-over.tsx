@@ -1,46 +1,38 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
+import { BestScoreLabel } from '@/components/best-score-label';
+import { Overlay } from '@/components/overlay';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors } from '@/constants/theme';
 import { fr } from '@/i18n/fr';
 
 type GameOverProps = {
   score: number;
+  bestScore: number | null;
+  level: number;
   onReplay: () => void;
 };
 
-export function GameOver({ score, onReplay }: GameOverProps) {
+export function GameOver({ score, bestScore, level, onReplay }: GameOverProps) {
   return (
-    <View style={styles.overlay}>
-      <Text accessibilityRole="header" style={styles.title}>
-        {fr.game.over}
-      </Text>
+    <Overlay title={fr.game.over}>
       <Text style={styles.score}>
         {fr.game.score} : {score}
       </Text>
+      <BestScoreLabel score={bestScore} />
+      <Text style={styles.level}>{fr.game.reachedLevel(level)}</Text>
       <PrimaryButton label={fr.game.replay} onPress={onReplay} />
-    </View>
+    </Overlay>
   );
 }
 
 const styles = StyleSheet.create({
-  overlay: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 24,
-    backgroundColor: 'rgba(18, 18, 28, 0.92)',
-  },
-  title: {
+  score: {
     color: Colors.text,
-    fontSize: 40,
+    fontSize: 28,
     fontWeight: '700',
   },
-  score: {
+  level: {
     color: Colors.textSecondary,
     fontSize: 22,
   },
