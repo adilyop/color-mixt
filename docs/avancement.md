@@ -4,9 +4,10 @@
 - Spécifications et liste des 7 tâches validées par Adil.
 - T1 : accueil minimal, testé sur Galaxy A12 (Android 11), PR #9.
 - T2 : partie jouable à 3 récipients, testée et validée par Adil, PR #10.
+- T3 : 4e et 5e récipients et symboles, testés et validés par Adil, PR #11.
 
 ## En cours
-- T3 : 4e et 5e récipients, symboles (dell2-dev), issue #4.
+- T4 : pause, fin de partie, record (dell2-dev), issue #5.
 
 ## Bloqué
 - Rien.
@@ -14,4 +15,5 @@
 ## À savoir
 - L'APK ne compile pas depuis `C:\dev\color-mixt` (chemins > 260 caractères). Contournement dans la PR #9 : dossier court et CMake 3.31.6.
 - Visuel à corriger en T7 : les crans carrés touchent l'arrondi des tubes.
-- Non vérifié sur téléphone en T2 : soulagement d'un cran et accélération (couverts par les tests).
+- Non vérifié sur téléphone : accélération, et 4e et 5e récipients aux niveaux 4 et 8 (couverts par les tests).
+- Visuel à corriger en T7 : le rond sur la goutte rouge ressemble à un anneau.
