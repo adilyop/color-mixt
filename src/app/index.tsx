@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,7 +13,7 @@ export default function HomeScreen() {
         <Text accessibilityRole="header" style={styles.title}>
           {fr.home.title}
         </Text>
-        <PrimaryButton label={fr.home.play} />
+        <PrimaryButton label={fr.home.play} onPress={() => router.navigate('/game')} />
       </View>
     </SafeAreaView>
   );
