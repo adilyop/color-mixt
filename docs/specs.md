@@ -102,3 +102,10 @@ Ajoutée par Adil le 2026-12-31.
 - Réglage « Son », activé par défaut, conservé après fermeture.
 - Sons originaux créés pour le projet (aucun achat, aucune source externe) ; licence de toute nouvelle bibliothèque indiquée dans la PR.
 - Fonctionne hors ligne ; la fluidité au niveau 8 ne se dégrade pas par rapport à la tâche 7.
+
+### T9 : musique de fond
+Ajoutée par Adil le 2026-12-31.
+- Boucle calme et originale, créée par un script (aucun achat, aucune source externe), plus basse que les sons de réussite et d'erreur, sans coupure audible.
+- Jouée pendant la partie seulement : arrêtée à la pause, en fin de partie, hors de l'écran de jeu et quand l'application passe en arrière-plan.
+- Réglage « Musique », activé par défaut, séparé de « Son », conservé après fermeture.
+- Fonctionne hors ligne ; la fluidité au niveau 8 ne se dégrade pas.
