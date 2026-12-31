@@ -66,7 +66,7 @@ Chaque tâche : une branche, une PR, `typecheck` et `lint` sans erreur, test sur
 ### T1 : accueil minimal sur le téléphone
 - Le code d'exemple Expo est retiré ; l'accueil affiche « Color Mixt » et un bouton Jouer (sans action).
 - Textes dans `src/i18n/fr.ts`.
-- L'APK s'installe et s'ouvre sur le téléphone, en portrait, sans serveur de développement et en mode avion.
+- L'APK s'installe et s'ouvre sur le téléphone, en portrait, sans serveur de développement.
 
 ### T2 : partie jouable à 3 récipients (formes simples)
 - Moteur dans `src/game/` avec règles 2 à 6 (hors ajout de récipients) ; tests qui passent, dont : même graine et mêmes actions donnent le même résultat ; même temps total découpé différemment donne le même résultat.
