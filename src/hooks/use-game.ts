@@ -2,8 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 
+import { useSounds } from '@/feedback/use-sounds';
 import { vibrateGameOver, vibrateMistake } from '@/feedback/vibration';
-import { advance, createGame, hasNewMistake, tapContainer, type GameState } from '@/game/engine';
+import {
+  advance,
+  createGame,
+  hasNewGoodDrop,
+  hasNewMistake,
+  tapContainer,
+  type GameState,
+} from '@/game/engine';
 import { recordScore } from '@/storage/best-score';
 import { DEFAULT_SETTINGS, readSettings } from '@/storage/settings';
 
@@ -21,6 +29,7 @@ export function useGame() {
   const [gameId, setGameId] = useState(0);
   // Settings are only reachable from the home screen, so they cannot change during a game.
   const [settings] = useState(() => readSettings() ?? DEFAULT_SETTINGS);
+  const { playGood, playMistake } = useSounds(settings.sound);
   const [paused, setPaused] = useState(false);
   /** Record including the last finished game; `null` if it could not be saved. */
   const [bestScore, setBestScore] = useState<number | null>(null);
@@ -37,10 +46,17 @@ export function useGame() {
       if (ended) {
         setBestScore(recordScore(next.score));
       }
+      const mistake = hasNewMistake(previous, next);
+      if (hasNewGoodDrop(previous, next)) {
+        playGood();
+      }
+      if (mistake) {
+        playMistake();
+      }
       if (settings.vibration) {
         if (ended) {
           vibrateGameOver();
-        } else if (hasNewMistake(previous, next)) {
+        } else if (mistake) {
           vibrateMistake();
         }
       }
@@ -48,7 +64,7 @@ export function useGame() {
         setState(next);
       }
     },
-    [settings],
+    [settings, playGood, playMistake],
   );
 
   const running = state.status === 'playing' && !paused;

@@ -3,9 +3,10 @@ import Storage from 'expo-sqlite/kv-store';
 export type Settings = {
   vibration: boolean;
   symbols: boolean;
+  sound: boolean;
 };
 
-export const DEFAULT_SETTINGS: Settings = { vibration: true, symbols: true };
+export const DEFAULT_SETTINGS: Settings = { vibration: true, symbols: true, sound: true };
 
 const storageKey = (name: keyof Settings) => `settings.${name}`;
 
@@ -16,7 +17,7 @@ export function readSettings(): Settings | null {
     return value === null ? DEFAULT_SETTINGS[name] : value === 'true';
   };
   try {
-    return { vibration: read('vibration'), symbols: read('symbols') };
+    return { vibration: read('vibration'), symbols: read('symbols'), sound: read('sound') };
   } catch {
     return null;
   }

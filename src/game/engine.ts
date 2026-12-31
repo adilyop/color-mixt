@@ -105,6 +105,11 @@ export function hasNewMistake(previous: GameState, next: GameState): boolean {
   );
 }
 
+/** True if a drop went into the container of its color between the two states. */
+export function hasNewGoodDrop(previous: GameState, next: GameState): boolean {
+  return next.goodDrops > previous.goodDrops;
+}
+
 /** Sends the lowest drop into the container at `column`. */
 export function tapContainer(state: GameState, column: number): GameState {
   if (state.status !== 'playing' || !state.containers[column]) {

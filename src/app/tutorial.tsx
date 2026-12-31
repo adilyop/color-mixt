@@ -10,6 +10,7 @@ import { Overlay } from '@/components/overlay';
 import { PrimaryButton } from '@/components/primary-button';
 import { Splash } from '@/components/splash';
 import { Colors } from '@/constants/theme';
+import { useSounds } from '@/feedback/use-sounds';
 import { createGame } from '@/game/engine';
 import { TUTORIAL_STEPS } from '@/game/tutorial';
 import { fr } from '@/i18n/fr';
@@ -23,18 +24,21 @@ const WAITING_POINT = 0.5;
 export default function TutorialScreen() {
   const [{ containers }] = useState(() => createGame(0));
   const [settings] = useState(() => readSettings() ?? DEFAULT_SETTINGS);
+  const { playGood } = useSounds(settings.sound);
   const [stepIndex, setStepIndex] = useState(0);
   const [wrongTap, setWrongTap] = useState(false);
   const [fieldHeight, setFieldHeight] = useState(0);
   const clock = useSharedValue(0);
   const step = TUTORIAL_STEPS[stepIndex];
 
+  // Every step ends with its drop arriving in the right container.
   const nextStep = useCallback(() => {
+    playGood();
     setWrongTap(false);
     // Before the next drop mounts, so that it does not show where the previous one was.
     clock.set(0);
     setStepIndex((index) => index + 1);
-  }, [clock]);
+  }, [clock, playGood]);
 
   const leave = () => {
     markTutorialDone();
