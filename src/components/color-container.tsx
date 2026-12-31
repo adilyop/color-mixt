@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { ColorSymbol } from '@/components/color-symbol';
 import { Colors, DropPalette } from '@/constants/theme';
 import { CONFIG } from '@/game/config';
 import type { Container } from '@/game/engine';
@@ -30,6 +31,9 @@ export function ColorContainer({ container, onPress }: ColorContainerProps) {
           style={[styles.notch, notch < container.fill && { backgroundColor: color }]}
         />
       ))}
+      <View style={styles.symbol}>
+        <ColorSymbol color={container.color} size={28} fill={color} />
+      </View>
     </Pressable>
   );
 }
@@ -48,6 +52,10 @@ const styles = StyleSheet.create({
   },
   pressed: {
     backgroundColor: Colors.surface,
+  },
+  symbol: {
+    alignItems: 'center',
+    paddingBottom: 4,
   },
   notch: {
     height: 22,

@@ -1,7 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 
-import { DropPalette } from '@/constants/theme';
+import { ColorSymbol } from '@/components/color-symbol';
+import { Colors, DropPalette } from '@/constants/theme';
 import type { Drop } from '@/game/engine';
 
 const DROP_SIZE = 48;
@@ -26,7 +27,9 @@ export function FallingDrop({ drop, columns, fieldHeight, clock }: FallingDropPr
         { width: `${100 / columns}%`, left: `${(drop.column * 100) / columns}%` },
         fallStyle,
       ]}>
-      <View style={[styles.drop, { backgroundColor: DropPalette[drop.color] }]} />
+      <View style={[styles.drop, { backgroundColor: DropPalette[drop.color] }]}>
+        <ColorSymbol color={drop.color} size={26} fill={Colors.background} />
+      </View>
     </Animated.View>
   );
 }
@@ -41,5 +44,7 @@ const styles = StyleSheet.create({
     width: DROP_SIZE,
     height: DROP_SIZE,
     borderRadius: DROP_SIZE / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

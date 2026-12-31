@@ -1,4 +1,11 @@
-import { CONFIG, DROP_COLORS, fallDurationMs, spawnIntervalMs, type DropColor } from './config';
+import {
+  CONFIG,
+  containerCount,
+  DROP_COLORS,
+  fallDurationMs,
+  spawnIntervalMs,
+  type DropColor,
+} from './config';
 import { nextRandom } from './random';
 
 export type Container = {
@@ -35,7 +42,7 @@ export function createGame(seed: number): GameState {
     seed,
     nextSpawnAtMs: 0,
     nextDropId: 1,
-    containers: DROP_COLORS.slice(0, CONFIG.initialContainers).map((color) => ({ color, fill: 0 })),
+    containers: addContainers([], containerCount(1)),
     drops: [],
     score: 0,
     streak: 0,
@@ -143,15 +150,28 @@ function land(state: GameState, drop: Drop, column: number): GameState {
 
   const streak = state.streak + 1;
   const goodDrops = state.goodDrops + 1;
+  const level = 1 + Math.floor(goodDrops / CONFIG.dropsPerLevel);
+  const containers =
+    streak % CONFIG.reliefStreak === 0 ? relieve(state.containers) : state.containers;
+
   return {
     ...state,
     drops,
     streak,
     goodDrops,
     score: state.score + CONFIG.pointsPerDrop * multiplierFor(state.streak),
-    level: 1 + Math.floor(goodDrops / CONFIG.dropsPerLevel),
-    containers: streak % CONFIG.reliefStreak === 0 ? relieve(state.containers) : state.containers,
+    level,
+    containers: addContainers(containers, containerCount(level)),
   };
+}
+
+/** Appends empty containers on the right, each with the next unused color. */
+function addContainers(containers: readonly Container[], count: number): readonly Container[] {
+  if (containers.length >= count) {
+    return containers;
+  }
+  const added = DROP_COLORS.slice(containers.length, count).map((color) => ({ color, fill: 0 }));
+  return [...containers, ...added];
 }
 
 /** Removes one notch from the fullest container, the leftmost one on a tie. */
