@@ -8,6 +8,10 @@ export const Colors = {
   primary: '#FFD166',
   onPrimary: '#12121C',
   error: '#FF8A94',
+  // Opaque on purpose: transparent layers are drawn again at every frame.
+  glass: '#23232C',
+  emptyNotch: '#32323B',
+  reflection: 'rgba(255, 255, 255, 0.22)',
 } as const;
 
 export const DropPalette: Record<DropColor, string> = {

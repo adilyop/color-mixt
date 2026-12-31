@@ -57,7 +57,7 @@ Chaque couleur a un symbole, affiché sur la goutte et le récipient (daltonisme
 
 ## Hors périmètre
 
-Son, classement en ligne, achats, iOS, tablette, publication sur le Play Store.
+Classement en ligne, achats, iOS, tablette, publication sur le Play Store.
 
 ## 5. Tâches
 
@@ -95,3 +95,10 @@ Chaque tâche : une branche, une PR, `typecheck` et `lint` sans erreur, test sur
 ### T7 : style et fluidité
 - Fond sombre, tubes en verre, éclaboussures, icône et écran de démarrage originaux.
 - Mesure sur le téléphone (build release) au niveau 8 ou plus : au moins 95 % des images dans les 16,7 ms.
+
+### T8 : son
+Ajoutée par Adil le 2026-12-31.
+- Un son quand une goutte arrive dans le bon récipient, un son différent et plus grave pour une erreur (goutte touchée ou tombée).
+- Réglage « Son », activé par défaut, conservé après fermeture.
+- Sons originaux créés pour le projet (aucun achat, aucune source externe) ; licence de toute nouvelle bibliothèque indiquée dans la PR.
+- Fonctionne hors ligne ; la fluidité au niveau 8 ne se dégrade pas par rapport à la tâche 7.

@@ -21,6 +21,16 @@ export type Drop = {
   fallDurationMs: number;
 };
 
+/** A drop that reached a container, kept so that the screen can animate its arrival. */
+export type Landing = {
+  id: number;
+  column: number;
+  color: DropColor;
+};
+
+/** Enough for the arrivals that can be animating at the same time. */
+const KEPT_LANDINGS = 4;
+
 export type GameState = {
   status: 'playing' | 'over';
   timeMs: number;
@@ -29,6 +39,7 @@ export type GameState = {
   nextDropId: number;
   containers: readonly Container[];
   drops: readonly Drop[];
+  landings: readonly Landing[];
   score: number;
   streak: number;
   goodDrops: number;
@@ -44,6 +55,7 @@ export function createGame(seed: number): GameState {
     nextDropId: 1,
     containers: addContainers([], containerCount(1)),
     drops: [],
+    landings: [],
     score: 0,
     streak: 0,
     goodDrops: 0,
@@ -146,13 +158,15 @@ function spawn(state: GameState): GameState {
 
 function land(state: GameState, drop: Drop, column: number): GameState {
   const drops = state.drops.filter((other) => other.id !== drop.id);
+  const landing = { id: drop.id, column, color: drop.color };
+  const landings = [...state.landings, landing].slice(-KEPT_LANDINGS);
 
   if (state.containers[column].color !== drop.color) {
     const containers = state.containers.map((container, index) =>
       index === column ? { ...container, fill: container.fill + 1 } : container,
     );
     const overflowed = containers[column].fill >= CONFIG.overflowFill;
-    return { ...state, drops, containers, streak: 0, status: overflowed ? 'over' : 'playing' };
+    return { ...state, drops, landings, containers, streak: 0, status: overflowed ? 'over' : 'playing' };
   }
 
   const streak = state.streak + 1;
@@ -164,6 +178,7 @@ function land(state: GameState, drop: Drop, column: number): GameState {
   return {
     ...state,
     drops,
+    landings,
     streak,
     goodDrops,
     score: state.score + CONFIG.pointsPerDrop * multiplierFor(state.streak),

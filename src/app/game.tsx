@@ -8,6 +8,7 @@ import { FallingDrop } from '@/components/falling-drop';
 import { GameHud } from '@/components/game-hud';
 import { GameOver } from '@/components/game-over';
 import { PauseMenu } from '@/components/pause-menu';
+import { Splash } from '@/components/splash';
 import { Colors } from '@/constants/theme';
 import { multiplierFor } from '@/game/engine';
 import { useGame } from '@/hooks/use-game';
@@ -57,6 +58,14 @@ export default function GameScreen() {
       <View
         style={styles.field}
         onLayout={(event) => setFieldHeight(event.nativeEvent.layout.height)}>
+        {state.landings.map((landing) => (
+          <Splash
+            key={`${gameId}-${landing.id}`}
+            column={landing.column}
+            columns={state.containers.length}
+            color={landing.color}
+          />
+        ))}
         {fieldHeight > 0 &&
           state.drops.map((drop) => (
             <FallingDrop

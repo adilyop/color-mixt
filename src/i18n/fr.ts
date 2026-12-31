@@ -21,9 +21,11 @@ export const fr = {
   },
   tutorial: {
     skip: 'Passer',
-    steps: [
+    steps: (symbols: boolean) => [
       'Touche le récipient rouge pour y envoyer la goutte.',
-      'Même couleur, même symbole : touche le récipient jaune.',
+      symbols
+        ? 'Même couleur, même symbole : touche le récipient jaune.'
+        : 'Même couleur : touche le récipient jaune.',
       'Ne touche à rien : la goutte tombe dans le récipient du dessous.',
     ],
     wrongTap: 'Pas celui-là : choisis la même couleur que la goutte.',
