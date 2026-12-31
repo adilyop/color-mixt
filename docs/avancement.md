@@ -5,9 +5,10 @@
 - T1 : accueil minimal, testé sur Galaxy A12 (Android 11), PR #9.
 - T2 : partie jouable à 3 récipients, testée et validée par Adil, PR #10.
 - T3 : 4e et 5e récipients et symboles, testés et validés par Adil, PR #11.
+- T4 : pause, fin de partie et record, testés et validés par Adil, PR #12.
 
 ## En cours
-- T4 : pause, fin de partie, record (dell2-dev), issue #5.
+- T5 : réglages et vibrations (dell2-dev), issue #6.
 
 ## Bloqué
 - Rien.

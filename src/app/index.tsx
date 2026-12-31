@@ -1,12 +1,19 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BestScoreLabel } from '@/components/best-score-label';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors } from '@/constants/theme';
 import { fr } from '@/i18n/fr';
+import { readBestScore } from '@/storage/best-score';
 
 export default function HomeScreen() {
+  const [bestScore, setBestScore] = useState(readBestScore);
+  // Read again when coming back from a game.
+  useFocusEffect(useCallback(() => setBestScore(readBestScore()), []));
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.content}>
@@ -14,6 +21,7 @@ export default function HomeScreen() {
           {fr.home.title}
         </Text>
         <PrimaryButton label={fr.home.play} onPress={() => router.navigate('/game')} />
+        <BestScoreLabel score={bestScore} />
       </View>
     </SafeAreaView>
   );

@@ -1,22 +1,48 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { BackHandler, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ColorContainer } from '@/components/color-container';
 import { FallingDrop } from '@/components/falling-drop';
 import { GameHud } from '@/components/game-hud';
 import { GameOver } from '@/components/game-over';
+import { PauseMenu } from '@/components/pause-menu';
 import { Colors } from '@/constants/theme';
 import { multiplierFor } from '@/game/engine';
 import { useGame } from '@/hooks/use-game';
 
 export default function GameScreen() {
-  const { state, gameId, clock, tap, restart } = useGame();
+  const { state, gameId, paused, bestScore, clock, tap, pause, resume, restart, abandon } =
+    useGame();
   const [fieldHeight, setFieldHeight] = useState(0);
+  const playing = state.status === 'playing';
+
+  // During a game, the Android back button opens or closes the pause menu.
+  useEffect(() => {
+    if (!playing) {
+      return;
+    }
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      (paused ? resume : pause)();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [playing, paused, pause, resume]);
+
+  const quit = () => {
+    abandon();
+    router.dismissTo('/');
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <GameHud score={state.score} multiplier={multiplierFor(state.streak)} level={state.level} />
+      <GameHud
+        score={state.score}
+        multiplier={multiplierFor(state.streak)}
+        level={state.level}
+        onPause={pause}
+      />
       <View
         style={styles.field}
         onLayout={(event) => setFieldHeight(event.nativeEvent.layout.height)}>
@@ -36,7 +62,15 @@ export default function GameScreen() {
           <ColorContainer key={container.color} container={container} onPress={() => tap(column)} />
         ))}
       </View>
-      {state.status === 'over' && <GameOver score={state.score} onReplay={restart} />}
+      {paused && playing && <PauseMenu onResume={resume} onRestart={restart} onQuit={quit} />}
+      {state.status === 'over' && (
+        <GameOver
+          score={state.score}
+          bestScore={bestScore}
+          level={state.level}
+          onReplay={restart}
+        />
+      )}
     </SafeAreaView>
   );
 }

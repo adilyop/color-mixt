@@ -2,6 +2,9 @@ export const fr = {
   home: {
     title: 'Color Mixt',
     play: 'Jouer',
+    bestScore: (score: number) => `Meilleur score : ${score}`,
+    noBestScore: 'Pas encore de record',
+    bestScoreError: 'Record indisponible',
   },
   game: {
     score: 'Score',
@@ -9,6 +12,11 @@ export const fr = {
     level: 'Niveau',
     over: 'Partie finie',
     replay: 'Rejouer',
+    reachedLevel: (level: number) => `Niveau atteint : ${level}`,
+    pause: 'Pause',
+    resume: 'Reprendre',
+    restart: 'Recommencer',
+    quit: 'Quitter',
     container: (color: string, fill: number, max: number) =>
       `Récipient ${color}, ${fill} sur ${max}`,
     colors: {
