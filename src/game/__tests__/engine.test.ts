@@ -1,4 +1,4 @@
-import { CONFIG, fallDurationMs, spawnIntervalMs } from '../config';
+import { CONFIG, DROP_COLORS, fallDurationMs, spawnIntervalMs } from '../config';
 import { advance, createGame, multiplierFor, tapContainer, type GameState } from '../engine';
 
 /** Puts a single drop of the given container's color in play. */
@@ -144,6 +144,40 @@ describe('end of game', () => {
     expect(over.status).toBe('over');
     expect(advance(over, 5000)).toBe(over);
     expect(tapContainer(over, 0)).toBe(over);
+  });
+});
+
+describe('new containers', () => {
+  const colors = (state: GameState) => state.containers.map((container) => container.color);
+  const reach = (level: number) => (level - 1) * CONFIG.dropsPerLevel;
+
+  it('adds a 4th container at level 4 and a 5th at level 8', () => {
+    const counts = [reach(4) - 1, reach(4), reach(8) - 1, reach(8), reach(12)].map(
+      (drops) => sortCorrectly(createGame(1), drops).containers.length,
+    );
+    expect(counts).toEqual([3, 4, 4, 5, 5]);
+  });
+
+  it('adds it on the right, empty, with a new color', () => {
+    const before = sortCorrectly(createGame(1), reach(4) - 1);
+    const mistake = tapContainer(withDrop(before, 0), 2);
+    const after = sortCorrectly(mistake, 1);
+    expect(colors(after)).toEqual([...colors(before), 'green']);
+    expect(fills(after)).toEqual([0, 0, 1, 0]);
+    expect(colors(sortCorrectly(createGame(1), reach(8)))).toEqual([...DROP_COLORS]);
+  });
+
+  it('spawns drops over and of the colors of all containers present', () => {
+    let state: GameState = { ...sortCorrectly(createGame(1), reach(8)), nextSpawnAtMs: 0 };
+    const columns = new Set<number>();
+    const dropColors = new Set<string>();
+    for (let i = 0; i < 100; i++) {
+      state = advance({ ...state, drops: [], nextSpawnAtMs: state.timeMs }, 0);
+      columns.add(state.drops[0].column);
+      dropColors.add(state.drops[0].color);
+    }
+    expect([...columns].sort()).toEqual([0, 1, 2, 3, 4]);
+    expect([...dropColors].sort()).toEqual([...DROP_COLORS].sort());
   });
 });
 
