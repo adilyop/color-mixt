@@ -7,6 +7,7 @@ export const Colors = {
   textSecondary: '#A9A9C2',
   primary: '#FFD166',
   onPrimary: '#12121C',
+  error: '#FF8A94',
 } as const;
 
 export const DropPalette: Record<DropColor, string> = {

@@ -25,3 +25,13 @@ export function recordScore(score: number): number | null {
     return null;
   }
 }
+
+/** Returns false if the record could not be erased. */
+export function resetBestScore(): boolean {
+  try {
+    Storage.removeItemSync(KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}

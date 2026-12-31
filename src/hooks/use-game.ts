@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 
-import { advance, createGame, tapContainer, type GameState } from '@/game/engine';
+import { vibrateGameOver, vibrateMistake } from '@/feedback/vibration';
+import { advance, createGame, hasNewMistake, tapContainer, type GameState } from '@/game/engine';
 import { recordScore } from '@/storage/best-score';
+import { DEFAULT_SETTINGS, readSettings } from '@/storage/settings';
 
 /** A longer gap (frozen thread) is not counted as play time. */
 const MAX_FRAME_MS = 100;
@@ -17,6 +19,8 @@ const newGame = () => createGame(Date.now() >>> 0);
 export function useGame() {
   const [state, setState] = useState<GameState>(newGame);
   const [gameId, setGameId] = useState(0);
+  // Settings are only reachable from the home screen, so they cannot change during a game.
+  const [settings] = useState(() => readSettings() ?? DEFAULT_SETTINGS);
   const [paused, setPaused] = useState(false);
   /** Record including the last finished game; `null` if it could not be saved. */
   const [bestScore, setBestScore] = useState<number | null>(null);
@@ -25,16 +29,27 @@ export function useGame() {
   const pausedRef = useRef(false);
   const clock = useSharedValue(0);
 
-  const apply = useCallback((next: GameState) => {
-    const previous = stateRef.current;
-    stateRef.current = next;
-    if (next.status === 'over' && previous.status !== 'over') {
-      setBestScore(recordScore(next.score));
-    }
-    if (next.drops !== previous.drops || next.status !== previous.status) {
-      setState(next);
-    }
-  }, []);
+  const apply = useCallback(
+    (next: GameState) => {
+      const previous = stateRef.current;
+      stateRef.current = next;
+      const ended = next.status === 'over' && previous.status !== 'over';
+      if (ended) {
+        setBestScore(recordScore(next.score));
+      }
+      if (settings.vibration) {
+        if (ended) {
+          vibrateGameOver();
+        } else if (hasNewMistake(previous, next)) {
+          vibrateMistake();
+        }
+      }
+      if (next.drops !== previous.drops || next.status !== previous.status) {
+        setState(next);
+      }
+    },
+    [settings],
+  );
 
   const running = state.status === 'playing' && !paused;
 
@@ -106,5 +121,5 @@ export function useGame() {
     resume();
   }, [abandon, clock, resume]);
 
-  return { state, gameId, paused, bestScore, clock, tap, pause, resume, restart, abandon };
+  return { state, settings, gameId, paused, bestScore, clock, tap, pause, resume, restart, abandon };
 }

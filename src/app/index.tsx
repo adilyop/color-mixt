@@ -22,6 +22,11 @@ export default function HomeScreen() {
         </Text>
         <PrimaryButton label={fr.home.play} onPress={() => router.navigate('/game')} />
         <BestScoreLabel score={bestScore} />
+        <PrimaryButton
+          label={fr.settings.title}
+          variant="secondary"
+          onPress={() => router.navigate('/settings')}
+        />
       </View>
     </SafeAreaView>
   );

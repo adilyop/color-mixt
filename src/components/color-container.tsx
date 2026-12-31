@@ -8,10 +8,11 @@ import { fr } from '@/i18n/fr';
 
 type ColorContainerProps = {
   container: Container;
+  showSymbol: boolean;
   onPress: () => void;
 };
 
-export function ColorContainer({ container, onPress }: ColorContainerProps) {
+export function ColorContainer({ container, showSymbol, onPress }: ColorContainerProps) {
   const color = DropPalette[container.color];
 
   return (
@@ -31,9 +32,11 @@ export function ColorContainer({ container, onPress }: ColorContainerProps) {
           style={[styles.notch, notch < container.fill && { backgroundColor: color }]}
         />
       ))}
-      <View style={styles.symbol}>
-        <ColorSymbol color={container.color} size={28} fill={color} />
-      </View>
+      {showSymbol && (
+        <View style={styles.symbol}>
+          <ColorSymbol color={container.color} size={28} fill={color} />
+        </View>
+      )}
     </Pressable>
   );
 }

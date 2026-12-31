@@ -12,9 +12,10 @@ type FallingDropProps = {
   columns: number;
   fieldHeight: number;
   clock: SharedValue<number>;
+  showSymbol: boolean;
 };
 
-export function FallingDrop({ drop, columns, fieldHeight, clock }: FallingDropProps) {
+export function FallingDrop({ drop, columns, fieldHeight, clock, showSymbol }: FallingDropProps) {
   const fallStyle = useAnimatedStyle(() => {
     const progress = Math.min(1, Math.max(0, (clock.get() - drop.spawnedAtMs) / drop.fallDurationMs));
     return { transform: [{ translateY: progress * (fieldHeight - DROP_SIZE) }] };
@@ -28,7 +29,7 @@ export function FallingDrop({ drop, columns, fieldHeight, clock }: FallingDropPr
         fallStyle,
       ]}>
       <View style={[styles.drop, { backgroundColor: DropPalette[drop.color] }]}>
-        <ColorSymbol color={drop.color} size={26} fill={Colors.background} />
+        {showSymbol && <ColorSymbol color={drop.color} size={26} fill={Colors.background} />}
       </View>
     </Animated.View>
   );
