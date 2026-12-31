@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 
+import { useMusic } from '@/feedback/use-music';
 import { useSounds } from '@/feedback/use-sounds';
 import { vibrateGameOver, vibrateMistake } from '@/feedback/vibration';
 import {
@@ -68,6 +69,7 @@ export function useGame() {
   );
 
   const running = state.status === 'playing' && !paused;
+  useMusic(settings.music, running);
 
   useEffect(() => {
     if (!running) {
