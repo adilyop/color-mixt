@@ -17,6 +17,7 @@
       "predictiveBackGestureEnabled": false,
       "allowBackup": false,
       "package": "com.adilyop.colormixt",
+      "versionCode": 2,
       "blockedPermissions": [
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE",
