@@ -21,7 +21,7 @@ export const fr = {
     readError: 'Réglages illisibles, valeurs par défaut affichées.',
     saveError: 'Enregistrement impossible.',
   },
-  /** Copied from docs/play/privacy-policy-fr.md, which is the published text. */
+  /** Based on docs/play/privacy-policy-fr.md: both must say the same as the published page. */
   privacy: {
     title: 'Politique de confidentialité',
     intro: [
@@ -40,13 +40,13 @@ export const fr = {
         body: [
           'Pour fonctionner, l\'application garde sur ton téléphone, et uniquement sur ton téléphone :',
           '• ton meilleur score ;\n• tes réglages (vibrations, son, musique, symboles) ;\n• le fait que tu as vu ou passé le tutoriel.',
-          'Ces données ne quittent jamais ton téléphone. Elles sont supprimées si tu désinstalles l\'application, ou si tu remets le record à zéro depuis les réglages.',
+          'Ces données ne quittent jamais ton téléphone. Elles sont supprimées si tu désinstalles l\'application. La remise à zéro du record, dans les réglages, n\'efface que le meilleur score, pas les réglages ni le tutoriel.',
         ],
       },
       {
         title: 'Permissions',
         body: [
-          'Color Mixt n\'a pas besoin d\'autorisations particulières. Les vibrations et le son utilisent les fonctions standard du téléphone.',
+          'L\'application déclare les autorisations VIBRATE (vibrations) et MODIFY_AUDIO_SETTINGS (réglage audio). Elle n\'en déclare aucune autre donnant accès à des données.',
         ],
       },
       {
