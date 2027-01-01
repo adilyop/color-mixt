@@ -57,7 +57,7 @@ Chaque couleur a un symbole, affiché sur la goutte et le récipient (daltonisme
 
 ## Hors périmètre
 
-Classement en ligne, achats, iOS, tablette, publication sur le Play Store.
+Classement en ligne, achats, iOS, tablette.
 
 ## 5. Tâches
 
@@ -109,3 +109,9 @@ Ajoutée par Adil le 2026-12-31.
 - Jouée pendant la partie seulement : arrêtée à la pause, en fin de partie, hors de l'écran de jeu et quand l'application passe en arrière-plan.
 - Réglage « Musique », activé par défaut, séparé de « Son », conservé après fermeture.
 - Fonctionne hors ligne ; la fluidité au niveau 8 ne se dégrade pas.
+
+### T10 : version Google Play
+Ajoutée par Adil le 2027-01-01 (la publication n'est plus hors périmètre). Détail et répartition : issue #20.
+- AAB signé avec la clé d'Adil, gardée hors du dépôt ; API cible 36 ; autorisations inutiles retirées.
+- Images, textes en français et politique de confidentialité dans `docs/play/`.
+- Accord d'Adil avant tout envoi ou publication dans la Play Console.

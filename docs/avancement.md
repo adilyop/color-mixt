@@ -13,7 +13,7 @@
 - T9 : musique de fond, testée, validée par Adil, PR #19.
 
 ## En cours
-- Rien.
+- T10 : version Google Play, issue #20. Signature (PR #21), AAB signé et captures faits ; images, textes et Play Console restants (hp-release).
 
 ## Bloqué
 - Rien.
