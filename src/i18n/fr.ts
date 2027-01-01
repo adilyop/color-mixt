@@ -21,6 +21,45 @@ export const fr = {
     readError: 'Réglages illisibles, valeurs par défaut affichées.',
     saveError: 'Enregistrement impossible.',
   },
+  /** Copied from docs/play/privacy-policy-fr.md, which is the published text. */
+  privacy: {
+    title: 'Politique de confidentialité',
+    intro: [
+      'Color Mixt est un jeu pour téléphone Android développé et édité par iziil (« l\'éditeur »).',
+      'Cette politique est publiée à l\'adresse : https://app.iziil.com/privacy-policy',
+    ],
+    sections: [
+      {
+        title: 'Données collectées',
+        body: [
+          'Color Mixt ne collecte aucune donnée personnelle. L\'application ne demande pas de compte, n\'utilise aucun outil d\'analyse ou de suivi, n\'affiche aucune publicité et ne se connecte à aucun serveur.',
+        ],
+      },
+      {
+        title: 'Données stockées sur ton téléphone',
+        body: [
+          'Pour fonctionner, l\'application garde sur ton téléphone, et uniquement sur ton téléphone :',
+          '• ton meilleur score ;\n• tes réglages (vibrations, son, musique, symboles) ;\n• le fait que tu as vu ou passé le tutoriel.',
+          'Ces données ne quittent jamais ton téléphone. Elles sont supprimées si tu désinstalles l\'application, ou si tu remets le record à zéro depuis les réglages.',
+        ],
+      },
+      {
+        title: 'Permissions',
+        body: [
+          'Color Mixt n\'a pas besoin d\'autorisations particulières. Les vibrations et le son utilisent les fonctions standard du téléphone.',
+        ],
+      },
+      {
+        title: 'Enfants',
+        body: ['L\'application ne collecte aucune donnée, quel que soit l\'âge de l\'utilisateur.'],
+      },
+      { title: 'Contact', body: ['Pour toute question : iziilschool@gmail.com.'] },
+      {
+        title: 'Modifications',
+        body: ['Si cette politique change, la date en haut de page sera mise à jour.'],
+      },
+    ],
+  },
   tutorial: {
     skip: 'Passer',
     steps: (symbols: boolean) => [

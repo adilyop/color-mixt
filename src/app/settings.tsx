@@ -81,6 +81,11 @@ export default function SettingsScreen() {
         <View style={styles.actions}>
           <BestScoreLabel score={bestScore} />
           <PrimaryButton label={fr.settings.reset} variant="secondary" onPress={confirmReset} />
+          <PrimaryButton
+            label={fr.privacy.title}
+            variant="secondary"
+            onPress={() => router.navigate('/privacy')}
+          />
           <PrimaryButton label={fr.settings.back} onPress={() => router.back()} />
         </View>
       </View>

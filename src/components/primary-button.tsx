@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
   label: {
     color: Colors.onPrimary,
     fontSize: 22,
+    textAlign: 'center',
     fontWeight: '700',
   },
   secondaryLabel: {
