@@ -17,11 +17,15 @@ Pour fonctionner, l'application garde sur ton téléphone, et uniquement sur ton
 - tes réglages (vibrations, son, musique, symboles) ;
 - le fait que tu as vu ou passé le tutoriel.
 
-Ces données ne quittent jamais ton téléphone. Elles sont supprimées si tu désinstalles l'application, ou si tu remets le record à zéro depuis les réglages.
+L'éditeur ne reçoit jamais ces données. Elles sont supprimées si tu désinstalles l'application. Depuis les réglages, la remise à zéro n'efface que ton meilleur score ; tes réglages et l'état du tutoriel restent en place.
+
+La sauvegarde Android est activée pour Color Mixt : ton meilleur score et tes réglages peuvent donc être inclus dans la sauvegarde de ton compte Google, selon les paramètres de ton téléphone. Cette sauvegarde est gérée par Google, pas par l'éditeur.
 
 ## Permissions
 
-Color Mixt n'a pas besoin d'autorisations particulières. Les vibrations et le son utilisent les fonctions standard du téléphone.
+L'application demande deux autorisations Android, sans accès à internet, au micro, à la localisation ni aux contacts :
+- VIBRATE : faire vibrer le téléphone, si tu as activé les vibrations ;
+- MODIFY_AUDIO_SETTINGS : régler le son des effets et de la musique de fond, si tu as activé le son ou la musique.
 
 ## Enfants
 
