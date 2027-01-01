@@ -11,6 +11,7 @@
 - T7 : style, testé, validé par Adil, PR #15.
 - T8 : sons de réussite et d'erreur, testés, validés par Adil, PR #17.
 - T9 : musique de fond, testée, validée par Adil, PR #19.
+- T11 : politique de confidentialité dans l'application, testée, validée par Adil, PR #24.
 
 ## En cours
 - T10 : version Google Play, issue #20. Signature (PR #21), AAB signé et captures faits ; images, textes et Play Console restants (hp-release).

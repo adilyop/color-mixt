@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BestScoreLabel } from '@/components/best-score-label';
@@ -49,7 +49,8 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>
+      {/* Scrolls when a large system font makes the screen too tall. */}
+      <ScrollView contentContainerStyle={styles.content}>
         <Text accessibilityRole="header" style={styles.title}>
           {fr.settings.title}
         </Text>
@@ -81,9 +82,14 @@ export default function SettingsScreen() {
         <View style={styles.actions}>
           <BestScoreLabel score={bestScore} />
           <PrimaryButton label={fr.settings.reset} variant="secondary" onPress={confirmReset} />
+          <PrimaryButton
+            label={fr.privacy.title}
+            variant="secondary"
+            onPress={() => router.navigate('/privacy')}
+          />
           <PrimaryButton label={fr.settings.back} onPress={() => router.back()} />
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -94,7 +100,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     padding: 24,
     gap: 16,
   },
@@ -111,7 +117,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   actions: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'flex-end',
     gap: 16,
