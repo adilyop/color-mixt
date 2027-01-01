@@ -115,3 +115,8 @@ Ajoutée par Adil le 2027-01-01 (la publication n'est plus hors périmètre). D�
 - AAB signé avec la clé d'Adil, gardée hors du dépôt ; API cible 36 ; autorisations inutiles retirées.
 - Images, textes en français et politique de confidentialité dans `docs/play/`.
 - Accord d'Adil avant tout envoi ou publication dans la Play Console.
+
+### T11 : politique de confidentialité dans l'application
+Ajoutée par Adil le 2027-01-01. Issue #23.
+- Écran défilant ouvert depuis les Réglages, disponible hors ligne.
+- Sauvegarde Android désactivée (décision d'Adil) : les données ne quittent pas le téléphone.
