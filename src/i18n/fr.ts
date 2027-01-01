@@ -9,6 +9,7 @@ export const fr = {
   settings: {
     title: 'Réglages',
     sound: 'Son',
+    music: 'Musique',
     vibration: 'Vibrations',
     symbols: 'Symboles',
     reset: 'Remettre le record à zéro',

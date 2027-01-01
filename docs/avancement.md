@@ -10,9 +10,10 @@
 - T6 : tutoriel, testé et validé par Adil, PR #14.
 - T7 : style, testé, validé par Adil, PR #15.
 - T8 : sons de réussite et d'erreur, testés, validés par Adil, PR #17.
+- T9 : musique de fond, testée, validée par Adil, PR #19.
 
 ## En cours
-- T9 : musique de fond (dell2-dev), issue #18.
+- Rien.
 
 ## Bloqué
 - Rien.

@@ -1,12 +1,10 @@
-import { setAudioModeAsync, useAudioPlayer, type AudioPlayer } from 'expo-audio';
+import { useAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { useCallback, useEffect } from 'react';
+
+import './audio-mode';
 
 const GOOD = require('@/assets/sounds/good.wav');
 const MISTAKE = require('@/assets/sounds/mistake.wav');
-
-// Without this call, Android takes the audio focus and pauses the music of other apps,
-// whatever the default announced by the documentation.
-setAudioModeAsync({ interruptionMode: 'mixWithOthers' }).catch(() => {});
 
 // A sound that cannot be played must not interrupt the game, hence the empty catch.
 function replay(player: AudioPlayer, volume = 1) {

@@ -4,9 +4,10 @@ export type Settings = {
   vibration: boolean;
   symbols: boolean;
   sound: boolean;
+  music: boolean;
 };
 
-export const DEFAULT_SETTINGS: Settings = { vibration: true, symbols: true, sound: true };
+export const DEFAULT_SETTINGS: Settings = { vibration: true, symbols: true, sound: true, music: true };
 
 const storageKey = (name: keyof Settings) => `settings.${name}`;
 
@@ -17,7 +18,12 @@ export function readSettings(): Settings | null {
     return value === null ? DEFAULT_SETTINGS[name] : value === 'true';
   };
   try {
-    return { vibration: read('vibration'), symbols: read('symbols'), sound: read('sound') };
+    return {
+      vibration: read('vibration'),
+      symbols: read('symbols'),
+      sound: read('sound'),
+      music: read('music'),
+    };
   } catch {
     return null;
   }
